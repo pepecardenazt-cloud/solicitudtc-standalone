@@ -303,6 +303,37 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
       z-index: 9999;
     }
+    .phone-viewport.native-fullscreen.native-375 {
+      width: min(375px, 100vw) !important;
+      height: min(812px, 100dvh) !important;
+      max-width: 375px !important;
+      max-height: 812px !important;
+    }
+    .phone-viewport.native-fullscreen.native-320 {
+      width: min(320px, 100vw) !important;
+      height: min(568px, 100dvh) !important;
+      max-width: 320px !important;
+      max-height: 568px !important;
+    }
+    .phone-viewport.native-fullscreen.native-430 {
+      width: min(430px, 100vw) !important;
+      height: min(932px, 100dvh) !important;
+      max-width: 430px !important;
+      max-height: 932px !important;
+    }
+    .phone-viewport.native-430 #view-onboarding .onb-hero-adapt {
+      height: 304px !important;
+    }
+    .phone-viewport.native-430 #view-onboarding .onb-benefits-adapt {
+      gap: 28px !important;
+    }
+    .phone-viewport.native-430 #view-receipt .rec-hero-adapt {
+      height: 204px !important;
+    }
+    .phone-viewport.native-430 #receipt-card-thumb {
+      width: 124px !important;
+      height: 78px !important;
+    }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -415,22 +446,22 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Breakpoint Switcher -->
-        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-xs" role="group" aria-label="Breakpoints">
-          <button id="btn-bp-320" onclick="setBreakpoint('320x568')"
-                  class="px-2.5 py-1.5 rounded-lg font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            320 × 568
-          </button>
-          <button id="btn-bp-375" onclick="setBreakpoint('375x812')"
-                  class="px-2.5 py-1.5 rounded-lg font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
-            375 × 812
-          </button>
-        </div>
-
-        <button onclick="enterNativeMode()"
+        <button onclick="enterNativeMode('full')"
                 class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold hover:opacity-90 transition-colors inline-flex items-center gap-1.5">
           <span>📱</span>
-          <span>Pantalla completa (Mobile)</span>
+          <span>Probar full pantalla</span>
+        </button>
+        <button onclick="enterNativeMode('430x932')"
+                class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold hover:opacity-90 transition-colors">
+          Probar 430 × 932
+        </button>
+        <button onclick="enterNativeMode('375x812')"
+                class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold hover:opacity-90 transition-colors">
+          Probar 375 × 812
+        </button>
+        <button onclick="enterNativeMode('320x568')"
+                class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-semibold hover:opacity-90 transition-colors">
+          Probar 320 × 568
         </button>
         <button onclick="restartFlow()"
                 class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-colors">
@@ -499,7 +530,7 @@
           <!-- ========================================================= -->
           <div id="view-onboarding" class="hidden absolute inset-0 z-10 flex flex-col" style="background:var(--green-60);">
             <!-- Green Top Section (270px height) -->
-            <div class="h-[270px] pt-11 px-6 pb-6 shrink-0 flex flex-col justify-between">
+            <div class="onb-hero-adapt h-[270px] pt-11 px-6 pb-6 shrink-0 flex flex-col justify-between">
               <!-- Skeleton Hero -->
               <div id="onb-hero-skel" class="hidden h-full flex flex-col justify-between">
                 <div class="w-8 h-8 rounded-full skel-shimmer-green"></div>
@@ -554,7 +585,7 @@
                 </div>
 
                 <!-- Real Benefits -->
-                <div id="onb-body-real" class="space-y-6">
+                <div id="onb-body-real" class="onb-benefits-adapt flex flex-col gap-6">
                   <div class="flex items-center gap-4">
                     <img src="data:image/png;base64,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" alt="Historial crediticio" class="w-[64px] h-[64px] object-contain shrink-0 pointer-events-none select-none" draggable="false" />
                     <div>
@@ -631,7 +662,7 @@
                 </div>
 
                 <!-- Portrait 3D Orbit Carousel + Sparkles (full-bleed edge-to-edge) -->
-                <div class="relative -mx-6 w-[calc(100%+48px)] h-[260px] mt-3 flex items-center justify-center overflow-x-clip overflow-y-visible">
+                <div id="sel-carousel-wrap" class="relative -mx-6 w-[calc(100%+48px)] h-[260px] mt-3 flex items-center justify-center overflow-x-clip overflow-y-visible">
                   <div id="sel-carousel" class="coverflow-stage relative w-full h-[260px] flex items-center justify-center cursor-grab active:cursor-grabbing" style="touch-action: pan-y;"></div>
                   <div id="sel-sparkles" class="absolute inset-0 pointer-events-none overflow-visible z-30"></div>
                 </div>
@@ -666,7 +697,12 @@
                                onblur="commitLineEdit()" />
                       </div>
                       <button type="button" onclick="focusLineEdit()" class="w-8 h-8 flex items-center justify-center shrink-0 opacity-95 hover:opacity-100" title="Editar monto">
-                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABWElEQVR4AeyV0VHDMBBEbRqAEkIJ6YB0YCogVAJUQjoIVBCogBZSAh2YtxmUUTyRdLKUyY88tyNZPmnfyYpz0135agBtB9oOVN2BcRzv0IAerL/uagCYLjD9QVu04/6dNhnVAHBS1YKge4i1BaIYAJMFGvq+32D7jPwQhMD8sZN+EQDGqnjHilv6TwGIW54HYzYAhs5crQw2jE0h9kB96mFIswAwkqkqV+uv7UM88mCFopENEDF3Rg7ig+r3bjDUZgEYzOUj0291LDIDZJivLJU7ODMAE869c4aPocqzzDXTBED1a5KnB46hY8wy12wTAIkvKBSzzbVgEiBRfZG5CYCkUPXF5qzdRXeA6geSpu/+l7E3tMw57eSfjSgAM76QDGk6tTK+x/gV6b4rvaIA/yZLTPRZrWrMmoeIAigDCP2h6LNapWKt6SsJ4Cdfot8A2g5cfAdSB/cPAAD//6chplIAAAAGSURBVAMAjA93QXsUu+cAAAAASUVORK5CYII=" alt="Editar monto" class="w-4 h-4 object-contain pointer-events-none select-none" draggable="false" />
+                        <svg viewBox="0 0 24 24" class="w-6 h-6 pointer-events-none" fill="#FFFFFF">
+                          <g transform="rotate(45 12 12)">
+                            <path d="M9.5 4.2a2.5 2.5 0 015 0V6.2h-5V4.2z"/>
+                            <path d="M9.5 7.8h5v9.2c0 .4-.1.8-.4 1.2l-1.5 2.2c-.3.4-.9.4-1.2 0l-1.5-2.2c-.3-.4-.4-.8-.4-1.2V7.8z"/>
+                          </g>
+                        </svg>
                       </button>
                     </div>
                     <div class="mt-2 px-1">
@@ -1119,7 +1155,7 @@
           <!-- ========================================================= -->
           <div id="view-receipt" class="hidden absolute inset-0 z-20 flex flex-col" style="background:var(--green-60);">
             <!-- Green Hero Header with Card (178px height + concentric skewed shapes) -->
-            <div class="h-[178px] pt-11 pb-3 flex items-center justify-center relative shrink-0 overflow-hidden">
+            <div class="rec-hero-adapt h-[178px] pt-11 pb-3 flex items-center justify-center relative shrink-0 overflow-hidden">
               <div class="relative flex items-center justify-center">
                 <div class="absolute pointer-events-none"
                      style="width: 318px; height: 228px; top: 50%; left: 50%; border-radius: 30px; background: rgba(255, 255, 255, 0.13); transform: translate(-50%, -50%) skewY(-12deg);"></div>
@@ -1578,6 +1614,7 @@
     let otpTimer = null;
     let otpState = 'otp_input';
     let deliveryMode = 'digital';
+    let nativeModeType = 'full';
 
     function portraitCardHTML(cardId, w = 161, h = 257) {
       const src = CARD_IMAGES[cardId] || CARD_IMAGES.amex_black;
@@ -1649,13 +1686,21 @@
       if (viewSel) viewSel.style.backgroundColor = lerpHexColor(cards[lo].heroBg, cards[hi].heroBg, t);
     }
 
+    function getCardMetrics() {
+      const vp = document.getElementById('phone-viewport');
+      const isLarge = vp && (vp.classList.contains('native-430') || (vp.classList.contains('native-fullscreen') && nativeModeType === 'full' && window.innerWidth >= 414));
+      if (isLarge) return { w: 186, h: 296, pitch: 258 }; // 186px + 72px gap
+      return { w: 161, h: 257, pitch: 233 }; // 161px + 72px gap
+    }
+
     function applyHorizontalTrack(trackPos, loopWrap = false) {
       currentTrackPos = trackPos;
-      const totalSpan = cards.length * CARD_PITCH;
+      const pitch = getCardMetrics().pitch;
+      const totalSpan = cards.length * pitch;
       cards.forEach((_, idx) => {
         const el = document.getElementById('sel-cf-card-' + idx);
         if (!el) return;
-        let offset = (idx - trackPos) * CARD_PITCH;
+        let offset = (idx - trackPos) * pitch;
         if (loopWrap) {
           offset = offset % totalSpan;
           if (offset > totalSpan / 2) offset -= totalSpan;
@@ -1732,12 +1777,17 @@
       }, 2300);
     }
 
-    function ensureCarouselDom() {
+    function ensureCarouselDom(force = false) {
       const car = document.getElementById('sel-carousel');
-      if (car.children.length === cards.length) return;
+      const wrap = document.getElementById('sel-carousel-wrap');
+      const m = getCardMetrics();
+      if (wrap) wrap.style.height = (m.h + 4) + 'px';
+      if (car) car.style.height = (m.h + 4) + 'px';
+      if (!force && car.children.length === cards.length && car.dataset.cardW === String(m.w)) return;
+      car.dataset.cardW = String(m.w);
       car.innerHTML = cards.map((c, idx) => `
         <div id="sel-cf-card-${idx}" onclick="if (!isSpinning) selectCard(${idx})" class="coverflow-card absolute cursor-pointer">
-          ${portraitCardHTML(c.id, 161, 257)}
+          ${portraitCardHTML(c.id, m.w, m.h)}
         </div>
       `).join('');
     }
@@ -1763,7 +1813,7 @@
       if (vaSheet) vaSheet.classList.add('hidden');
       const statusBar = document.getElementById('status-bar');
       const isImageScreen = (viewName === 'delivery');
-      const isNativeTouch = document.getElementById('phone-viewport').classList.contains('native-fullscreen') && window.innerWidth <= 500;
+      const isNativeTouch = document.getElementById('phone-viewport').classList.contains('native-fullscreen') && nativeModeType === 'full' && window.innerWidth <= 500;
       if (statusBar) {
         statusBar.classList.toggle('hidden', isImageScreen || isNativeTouch);
         statusBar.style.color = (viewName === 'config' || viewName === 'confirm') ? '#181A1D' : '#FFFFFF';
@@ -2011,10 +2061,11 @@
       }
       const vv = window.visualViewport;
       const keyboardOpen = vv.height < window.innerHeight - 60;
-      if (keyboardOpen || window.innerWidth <= 500) {
+      const maxH = nativeModeType === '320x568' ? 568 : (nativeModeType === '375x812' ? 812 : 932);
+      if (keyboardOpen || (nativeModeType === 'full' && window.innerWidth <= 500)) {
         vp.style.top = vv.offsetTop + 'px';
         vp.style.transform = 'translateX(-50%)';
-        vp.style.setProperty('height', Math.min(932, vv.height) + 'px', 'important');
+        vp.style.setProperty('height', Math.min(maxH, vv.height) + 'px', 'important');
         if (document.activeElement && document.activeElement.id === 'sel-line-input') {
           scrollSelectionToLineInput();
         }
@@ -2589,36 +2640,21 @@
       openOnboarding(true);
     }
 
-    function setBreakpoint(bp) {
-      const vp = document.getElementById('phone-viewport');
-      const btn320 = document.getElementById('btn-bp-320');
-      const btn375 = document.getElementById('btn-bp-375');
-      const sizeLabel = document.getElementById('viewport-size-label');
-      const headerRow = document.getElementById('viewport-header-row');
-      if (bp === '320x568') {
-        vp.classList.remove('bp-375');
-        vp.classList.add('bp-320');
-        btn320.className = 'px-2.5 py-1.5 rounded-lg font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]';
-        btn375.className = 'px-2.5 py-1.5 rounded-lg font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-        sizeLabel.textContent = '320 × 568 px';
-        headerRow.style.maxWidth = '320px';
-      } else {
-        vp.classList.remove('bp-320');
-        vp.classList.add('bp-375');
-        btn375.className = 'px-2.5 py-1.5 rounded-lg font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]';
-        btn320.className = 'px-2.5 py-1.5 rounded-lg font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-        sizeLabel.textContent = '375 × 812 px';
-        headerRow.style.maxWidth = '375px';
-      }
-    }
-
-    function enterNativeMode() {
+    function enterNativeMode(mode = 'full') {
+      nativeModeType = mode;
       const vp = document.getElementById('phone-viewport');
       const backdrop = document.getElementById('native-backdrop');
       const exitBtn = document.getElementById('exit-native-btn');
       if (backdrop) backdrop.classList.remove('hidden');
+      vp.classList.remove('native-430', 'native-375', 'native-320');
       vp.classList.add('native-fullscreen');
+      if (mode === '430x932') vp.classList.add('native-430');
+      else if (mode === '375x812') vp.classList.add('native-375');
+      else if (mode === '320x568') vp.classList.add('native-320');
       exitBtn.classList.remove('hidden');
+      syncViewportToVisualViewport();
+      ensureCarouselDom(true);
+      applyHorizontalTrack(activeIndex);
       goToView(currentView);
       document.body.style.overflow = 'hidden';
       if (document.documentElement.requestFullscreen && window.innerWidth <= 768) {
@@ -2631,8 +2667,11 @@
       const backdrop = document.getElementById('native-backdrop');
       const exitBtn = document.getElementById('exit-native-btn');
       if (backdrop) backdrop.classList.add('hidden');
-      vp.classList.remove('native-fullscreen');
+      vp.classList.remove('native-fullscreen', 'native-430', 'native-375', 'native-320');
+      nativeModeType = 'full';
       syncViewportToVisualViewport();
+      ensureCarouselDom(true);
+      applyHorizontalTrack(activeIndex);
       exitBtn.classList.add('hidden');
       goToView(currentView);
       document.body.style.overflow = '';
@@ -2658,7 +2697,7 @@
     function moveCardDrag(clientX) {
       if (!isDraggingCard || dragStartX === null || isSpinning) return;
       const dx = clientX - dragStartX;
-      let rawPos = activeIndex - (dx / CARD_PITCH);
+      let rawPos = activeIndex - (dx / getCardMetrics().pitch);
       if (rawPos < 0) rawPos = rawPos * 0.25;
       else if (rawPos > cards.length - 1) rawPos = (cards.length - 1) + (rawPos - (cards.length - 1)) * 0.25;
       applyHorizontalTrack(rawPos, false);
